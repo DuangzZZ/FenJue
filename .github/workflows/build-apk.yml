@@ -17,9 +17,7 @@ jobs:
           distribution: 'temurin'
 
       - name: 构建Release APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - name: 上传APK产物
         uses: actions/upload-artifact@v4
