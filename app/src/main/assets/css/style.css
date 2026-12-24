@@ -1,140 +1,184 @@
+/* 全局基础 - 苹果设计规范 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    /* iOS 浅色模式标准系统色 */
+    --system-blue: #007AFF;
+    --system-green: #34C759;
+    --system-red: #FF3B30;
+    --system-orange: #FF9500;
+    --system-purple: #AF52DE;
+    --system-gray: #8E8E93;
+    --system-gray-2: #AEAEB2;
+    --system-gray-5: #E5E5EA;
+    --system-gray-6: #F2F2F7;
+    --label-primary: #000000;
+    --label-secondary: rgba(60, 60, 67, 0.6);
+    --separator: rgba(60, 60, 67, 0.12);
+    --card-background: rgba(255, 255, 255, 0.85);
+    --nav-background: rgba(249, 249, 249, 0.82);
 }
 
 body {
-    background: #F2F2F7;
-    color: #1C1C1E;
+    background: var(--system-gray-6);
+    color: var(--label-primary);
     overflow-x: hidden;
 }
 
 .page {
     min-height: 100vh;
-    padding-bottom: 40px;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
 }
 
-/* 首页头部 */
-.home-header {
-    padding: 56px 24px 32px;
+/* iOS 大标题（Large Title） */
+.large-title-container {
+    padding: calc(48px + env(safe-area-inset-top)) 20px 20px;
 }
 
-.home-header .title {
+.large-title {
     font-size: 34px;
     font-weight: 700;
+    line-height: 41px;
+    letter-spacing: 0.37px;
     margin-bottom: 6px;
 }
 
-.home-header .subtitle {
+.large-subtitle {
     font-size: 15px;
-    color: #8E8E93;
+    font-weight: 400;
+    color: var(--system-gray);
+    line-height: 20px;
 }
 
 .content-wrap {
     padding: 0 16px;
 }
 
-/* 部位卡片 - iOS毛玻璃 */
+/* iOS Inset Grouped 分组卡片 */
 .nav-card {
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--card-background);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-radius: 16px;
-    padding: 16px;
+    padding: 14px 16px;
     margin-bottom: 10px;
-    cursor: pointer;
     display: flex;
     align-items: center;
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
 }
 
 .nav-card:active {
-    transform: scale(0.98);
-    opacity: 0.8;
+    transform: scale(0.97);
+    opacity: 0.75;
 }
 
+/* iOS 风格图标 */
 .nav-icon {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
     margin-right: 14px;
     flex-shrink: 0;
 }
 
-.nav-icon.chest { background: #0A84FF; }
-.nav-icon.back { background: #BF5AF2; }
-.nav-icon.leg { background: #FF453A; }
-.nav-icon.shoulder { background: #FF9F0A; }
-.nav-icon.arm { background: #30D158; }
+.nav-icon.chest { background: var(--system-blue); }
+.nav-icon.back { background: var(--system-purple); }
+.nav-icon.leg { background: var(--system-red); }
+.nav-icon.shoulder { background: var(--system-orange); }
+.nav-icon.arm { background: var(--system-green); }
 
-.nav-card .nav-text { flex: 1; }
+.nav-text { flex: 1; }
 
-.nav-card .nav-title {
+.nav-title {
     font-size: 17px;
     font-weight: 600;
+    line-height: 22px;
     margin-bottom: 2px;
 }
 
-.nav-card .nav-desc {
+.nav-desc {
     font-size: 13px;
-    color: #8E8E93;
+    color: var(--system-gray);
+    line-height: 18px;
 }
 
-.nav-card .arrow {
-    font-size: 18px;
-    color: #C7C7CC;
+.arrow {
+    font-size: 17px;
+    color: var(--system-gray-2);
+    font-weight: 400;
 }
 
-/* 详情页导航栏 - iOS磨砂 */
+/* iOS 标准导航栏 */
 .nav-bar {
     display: flex;
     align-items: center;
-    padding: 14px 16px;
+    padding: 12px 16px;
     position: sticky;
     top: 0;
-    background: rgba(242, 242, 247, 0.82);
+    background: var(--nav-background);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    z-index: 10;
+    z-index: 100;
     border-bottom: 0.5px solid transparent;
 }
 
 .nav-bar.scrolled {
-    border-bottom-color: rgba(60, 60, 67, 0.12);
+    border-bottom-color: var(--separator);
 }
 
-.nav-bar .back-btn {
-    color: #0A84FF;
+.back-btn {
+    display: flex;
+    align-items: center;
+    color: var(--system-blue);
     font-size: 17px;
+    width: 70px;
     cursor: pointer;
-    width: 60px;
 }
 
-.nav-bar .page-title {
+.back-arrow {
+    font-size: 22px;
+    font-weight: 400;
+    margin-right: 2px;
+    line-height: 1;
+}
+
+.page-title {
     flex: 1;
     text-align: center;
     font-size: 17px;
     font-weight: 600;
+    line-height: 22px;
 }
 
-.nav-bar .placeholder { width: 60px; }
+.nav-placeholder {
+    width: 70px;
+}
 
-/* 分组标题 */
+.detail-content {
+    padding-top: 16px;
+}
+
+/* iOS 分组标题 */
 .section-title {
     font-size: 13px;
-    font-weight: 500;
-    color: #8E8E93;
-    margin: 24px 8px 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-weight: 400;
+    color: var(--system-gray);
+    margin: 24px 16px 8px;
+    line-height: 18px;
+    letter-spacing: -0.08px;
 }
 
 /* 动作卡片 */
 .action-card {
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--card-background);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-radius: 16px;
@@ -146,19 +190,20 @@ body {
     width: 100%;
     height: 220px;
     object-fit: cover;
-    background: #E5E5EA;
+    background: var(--system-gray-5);
     display: block;
 }
 
+/* 视频占位 */
 .video-placeholder {
     width: 100%;
     height: 220px;
-    background: #E5E5EA;
+    background: var(--system-gray-5);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #8E8E93;
+    color: var(--system-gray);
     font-size: 14px;
     gap: 8px;
 }
@@ -167,31 +212,42 @@ body {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(10, 132, 255, 0.12);
+    background: rgba(0, 122, 255, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #0A84FF;
+    color: var(--system-blue);
     font-size: 18px;
 }
 
-.action-card .card-content {
-    padding: 16px;
+.card-content {
+    padding: 14px 16px;
 }
 
-.action-card .action-name {
+.action-name {
     font-size: 16px;
     font-weight: 600;
+    line-height: 21px;
 }
 
-/* 动画 */
+/* 淡入动画 */
 .fade-in {
-    animation: fadeIn 0.25s ease-out;
+    animation: fadeIn 0.2s ease-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-::-webkit-scrollbar { width: 0; }
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}

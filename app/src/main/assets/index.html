@@ -2,37 +2,39 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>焚诀跟练助手</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>焚诀跟练</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div id="app">
-        <!-- 首页 -->
-        <div id="home-page" class="page">
-            <div class="home-header">
-                <div class="title">焚诀跟练</div>
-                <div class="subtitle">谭成义 · 新手四分化训练体系</div>
-            </div>
-            <div class="content-wrap">
-                <div id="part-container"></div>
-            </div>
+<div id="app">
+    <!-- 首页 -->
+    <div id="home-page" class="page">
+        <div class="large-title-container">
+            <h1 class="large-title">焚诀跟练</h1>
+            <p class="large-subtitle">分部位力量训练体系</p>
         </div>
-
-        <!-- 详情页 -->
-        <div id="detail-page" class="page" style="display: none;">
-            <div class="nav-bar" id="detail-navbar">
-                <div class="back-btn" onclick="goHome()">返回</div>
-                <div class="page-title" id="detail-title"></div>
-                <div class="placeholder"></div>
-            </div>
-            <div class="content-wrap" style="padding-top: 20px;">
-                <div id="action-list"></div>
-            </div>
+        <div class="content-wrap">
+            <div id="part-container"></div>
         </div>
     </div>
 
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
+    <!-- 详情页 -->
+    <div id="detail-page" class="page" style="display: none;">
+        <div class="nav-bar" id="detail-navbar">
+            <div class="back-btn" onclick="goHome()">
+                <span class="back-arrow">‹</span>
+                <span>返回</span>
+            </div>
+            <div class="page-title" id="detail-title"></div>
+            <div class="nav-placeholder"></div>
+        </div>
+        <div class="content-wrap detail-content">
+            <div id="action-list"></div>
+        </div>
+    </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
