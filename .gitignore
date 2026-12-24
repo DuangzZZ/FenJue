@@ -1,0 +1,8 @@
+.gradle/
+android-sdk/
+app/build/
+local.properties
+*.zip
+*.tar.gz
+.idea/
+*.iml
