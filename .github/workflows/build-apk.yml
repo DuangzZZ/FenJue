@@ -16,9 +16,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: 配置Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: 构建Release APK
         run: |
           chmod +x gradlew
